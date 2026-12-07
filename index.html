@@ -92,6 +92,9 @@ ul{margin:0;padding:0;list-style:none}
 .specs a:hover{border-bottom-color:var(--gold)}
 .herofig{margin:0}
 .herofig img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.strip{border-block:1px solid var(--rule);padding:15px 0}
+.strip p{display:flex;flex-wrap:wrap;gap:4px 16px;justify-content:center}
+.strip span{white-space:nowrap}
 
 /* promises */
 .promises{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--rule);margin-top:clamp(30px,4vw,46px)}
@@ -142,7 +145,7 @@ ul{margin:0;padding:0;list-style:none}
 .foot li a,.foot li{display:flex;align-items:center;min-height:44px;font-size:15px;color:rgba(243,232,202,.92)}
 .foot li a:hover{color:#fff}
 .foot .who{font-size:15px;color:rgba(243,232,202,.92);margin-top:16px}
-.foot .mark{height:44px;width:auto;filter:brightness(0) invert(1);opacity:.9}
+.foot .mark{height:44px;width:auto;opacity:.95}
 .ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
 .foot a.ig{gap:9px}
 .foot .dot{opacity:.55;font-size:16px;line-height:1}
@@ -240,6 +243,12 @@ ul{margin:0;padding:0;list-style:none}
     </figure>
   </div>
 </section>
+
+<div class="strip">
+  <div class="wrap">
+    <p class="micro"><span>خلي بالك من ضروسك</span><span>التقويم</span><span>الزراعة</span><span>طب الأسنان الأطفال</span><span>التجميل</span><span>حشو العصب</span><span>الجراحة</span></p>
+  </div>
+</div>
 
 <section class="sec" id="services">
   <div class="wrap">
