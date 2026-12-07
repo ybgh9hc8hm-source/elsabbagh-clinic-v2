@@ -93,7 +93,7 @@ ul{margin:0;padding:0;list-style:none}
 .hero-media::after{content:"";position:absolute;inset:0;pointer-events:none;
   background:linear-gradient(90deg,var(--ground) 0%,var(--ground) 14%,rgba(6,51,31,.92) 24%,rgba(6,51,31,.55) 34%,rgba(6,51,31,0) 48%),
              linear-gradient(180deg,rgba(3,32,20,.55) 0%,rgba(3,32,20,0) 26%)}
-.hero-in,.hero-strip-wrap{max-width:none;padding-inline:clamp(20px,4.8vw,70px)}
+.hero-in{max-width:none;padding-inline:clamp(20px,4.8vw,70px)}
 .hero-in{position:relative;z-index:2;padding-block:clamp(74px,11.5%,132px) 0}
 .hero-grid{display:grid;direction:ltr;grid-template-columns:minmax(0,1fr);gap:0;align-items:center;min-height:0}
 .hero-copy,.hero-card{direction:rtl}
@@ -134,15 +134,13 @@ ul{margin:0;padding:0;list-style:none}
 .hero-card div{padding:18px 2px;font-size:13px;line-height:1.5;text-align:center;color:#F7EFD9;
   text-shadow:0 1px 3px rgba(0,0,0,.45)}
 .hero-card div+div{border-top:1px solid rgba(243,232,202,.26)}
-.hero-strip-wrap{position:absolute;left:0;right:0;bottom:clamp(26px,8.5%,78px);z-index:2;padding-block:0;max-width:none}
-.hero-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));max-width:53%;margin-left:0;margin-right:auto;border-radius:20px;
-  background:linear-gradient(150deg,rgba(255,255,255,.18),rgba(255,255,255,.05));
-  -webkit-backdrop-filter:blur(22px) saturate(140%);backdrop-filter:blur(22px) saturate(140%);
-  border:1px solid rgba(243,232,202,.30);box-shadow:inset 0 1px 0 rgba(255,255,255,.30);overflow:hidden}
-.hero-strip a{display:grid;place-items:center;padding:17px 8px;font-size:14.5px;color:rgba(243,232,202,.95);
-  text-decoration:none;text-align:center;transition:background .18s ease,color .18s ease}
-.hero-strip a+a{border-inline-start:1px solid rgba(243,232,202,.20)}
-.hero-strip a:hover{background:rgba(243,232,202,.12);color:#fff}
+.specbar{background:var(--paper);border-block:1px solid var(--rule)}
+.specbar nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));max-width:none;margin:0;padding-inline:clamp(0px,2.4vw,34px)}
+.specbar a{display:grid;place-items:center;padding:clamp(19px,2.1vw,27px) 8px;font-size:clamp(14px,1.15vw,17px);
+  font-weight:600;color:var(--deep);text-decoration:none;text-align:center;
+  border-inline-start:1px solid var(--rule);transition:color .18s ease,background .18s ease}
+.specbar a:first-child{border-inline-start:0}
+.specbar a:hover{color:var(--green);background:rgba(16,100,74,.05)}
 .acts{display:flex;flex-wrap:wrap;gap:14px 26px;align-items:center;margin-top:34px}
 .specs{display:flex;flex-wrap:wrap;gap:0 26px;margin-top:clamp(30px,4vw,54px);border-top:1px solid var(--rule);padding-top:6px}
 .specs a{font-size:14.5px;text-decoration:none;padding:12px 0;border-bottom:1px solid transparent}
@@ -279,11 +277,10 @@ ul{margin:0;padding:0;list-style:none}
     margin-top:clamp(24px,6vw,34px);border-radius:30px 30px 0 0;overflow:hidden}
   .hero-media img{position:static;width:100%;height:100%;object-fit:cover;object-position:center 62%}
   .hero-media::after{background:linear-gradient(180deg,rgba(6,51,31,.85) 0%,rgba(6,51,31,0) 26%)}
-  .hero-strip-wrap{position:static;order:3;margin-top:-34px;padding-bottom:26px}
-  .hero-strip{grid-template-columns:1fr 1fr;max-width:none;margin:0;border-radius:22px}
-  .hero-strip a{font-size:14px;padding:15px 6px}
-  .hero-strip a:nth-child(odd){border-inline-start:0}
-  .hero-strip a:nth-child(n+3){border-top:1px solid rgba(243,232,202,.20)}
+  .specbar nav{grid-template-columns:1fr 1fr;padding-inline:0}
+  .specbar a{padding:18px 6px;font-size:14.5px}
+  .specbar a:nth-child(odd){border-inline-start:0}
+  .specbar a:nth-child(n+3){border-top:1px solid var(--rule)}
 }
 
 /* clearance for the floating route + anchor offset under the sticky header */
@@ -356,14 +353,15 @@ section[id]{scroll-margin-top:96px}
     <div>خطة مكتوبة قبل ما نبدأ</div>
     <div>ملف واحد لكل حالة</div>
   </aside>
-  <div class="wrap hero-strip-wrap">
-    <nav class="hero-strip" aria-label="التخصصات">
-      <a href="/services#ortho">التقويم</a>
-      <a href="/services#implant">زراعة الأسنان</a>
-      <a href="/services#kids">طب أسنان الأطفال</a>
-      <a href="/services#whitening">التجميل</a>
-    </nav>
-  </div>
+</section>
+
+<section class="specbar" aria-label="التخصصات">
+  <nav>
+    <a href="/services#ortho">التقويم</a>
+    <a href="/services#implant">زراعة الأسنان</a>
+    <a href="/services#kids">طب أسنان الأطفال</a>
+    <a href="/services#whitening">التجميل</a>
+  </nav>
 </section>
 
 <div class="strip">
