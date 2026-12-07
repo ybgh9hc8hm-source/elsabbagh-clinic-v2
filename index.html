@@ -67,7 +67,10 @@ ul{margin:0;padding:0;list-style:none}
 .nav{display:none;gap:26px;margin-inline-start:auto}
 .nav a{font-size:13.5px;text-decoration:none;color:var(--deep);padding:6px 0;border-bottom:1px solid transparent}
 .nav a:hover{border-bottom-color:var(--gold)}
-.hdr .btn{min-height:46px;padding:0 22px;font-size:14px}
+.hdr .wrap{gap:16px}
+.hdr .btn{min-height:46px;padding:0 22px;font-size:14px;white-space:nowrap;flex:none}
+.brand{flex:none}
+@media(max-width:559px){.hdr .btn{padding:0 16px;font-size:13.5px;min-height:44px}.brand img{height:26px}}
 .menu{margin-inline-start:auto}
 .menu summary{list-style:none;cursor:pointer;font-size:13.5px;min-height:44px;display:flex;align-items:center;gap:10px}
 .menu summary::-webkit-details-marker{display:none}
