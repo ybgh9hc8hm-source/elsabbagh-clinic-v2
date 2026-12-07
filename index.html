@@ -86,17 +86,17 @@ ul{margin:0;padding:0;list-style:none}
 .head{max-width:62ch}
 
 /* hero */
-.hero{position:relative;background:var(--ground);color:var(--paper);overflow:hidden;isolation:isolate;margin:0}
+.hero{position:relative;background:var(--ground);color:var(--paper);overflow:hidden;isolation:isolate;margin:0;
+  min-height:clamp(600px,92svh,940px)}
 .hero-media{position:absolute;inset:0;z-index:0}
-.hero-media img{position:absolute;top:0;right:0;height:100%;width:auto;max-width:none;object-fit:cover;object-position:right center}
+.hero-media img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:center}
 .hero-media::after{content:"";position:absolute;inset:0;pointer-events:none;
   background:linear-gradient(90deg,var(--ground) 0%,var(--ground) 14%,rgba(6,51,31,.92) 24%,rgba(6,51,31,.55) 34%,rgba(6,51,31,0) 48%),
              linear-gradient(180deg,rgba(3,32,20,.55) 0%,rgba(3,32,20,0) 26%)}
-.hero-in{position:relative;z-index:2;padding-block:clamp(18px,2.4vw,34px) 0}
-.hero-grid{display:grid;direction:ltr;grid-template-columns:minmax(0,1fr) auto;gap:clamp(20px,3vw,56px);align-items:center;
-  min-height:clamp(420px,54vh,560px)}
+.hero-in{position:relative;z-index:2;padding-block:clamp(74px,11.5%,132px) 0}
+.hero-grid{display:grid;direction:ltr;grid-template-columns:minmax(0,1fr);gap:0;align-items:center;min-height:0}
 .hero-copy,.hero-card{direction:rtl}
-.hero-copy{justify-self:start;max-width:min(620px,52vw)}
+.hero-copy{justify-self:start;max-width:min(520px,36vw)}
 .hero-card{justify-self:end}
 .eyebrow{display:inline-flex;align-items:center;gap:10px;padding:9px 20px;border-radius:999px;
   background:linear-gradient(140deg,rgba(255,255,255,.20),rgba(255,255,255,.06));
@@ -105,7 +105,7 @@ ul{margin:0;padding:0;list-style:none}
   font-size:clamp(13px,1vw,14.5px);color:rgba(243,232,202,.96)}
 .hero h1{font-size:clamp(44px,6.2vw,92px);line-height:.96;font-weight:700;color:var(--paper);
   margin:clamp(18px,2.2vw,28px) 0 0;letter-spacing:-.005em}
-.hero h1 span{display:block}
+.hero h1 span{display:block;white-space:nowrap}
 .hero .hero-p{margin:clamp(16px,1.6vw,22px) 0 0;font-size:clamp(15.5px,1.1vw,18.5px);line-height:1.75;
   color:rgba(243,232,202,.88);max-width:32ch}
 .hero-cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:clamp(22px,2.6vw,34px)}
@@ -124,16 +124,17 @@ ul{margin:0;padding:0;list-style:none}
   transition:background .18s ease,border-color .18s ease}
 .btn-glass .num{font-size:14px;color:rgba(243,232,202,.8);font-weight:400}
 .btn-glass:hover{background:rgba(243,232,202,.18);border-color:rgba(243,232,202,.7)}
-.hero-card{width:clamp(146px,11.5vw,170px);border-radius:26px;padding:8px 16px;
-  display:grid;gap:0;align-self:end;margin-bottom:clamp(14px,2.2vh,26px);
-  background:linear-gradient(150deg,rgba(255,255,255,.22),rgba(255,255,255,.07));
-  -webkit-backdrop-filter:blur(26px) saturate(118%);backdrop-filter:blur(26px) saturate(118%);
-  border:1px solid rgba(243,232,202,.34);
+.hero-card{position:absolute;z-index:3;top:31%;right:clamp(12px,2.6vw,40px);width:clamp(140px,11vw,168px);
+  border-radius:24px;padding:6px 14px;display:grid;gap:0;
+  background:linear-gradient(160deg,rgba(7,42,28,.66),rgba(7,42,28,.40));
+  -webkit-backdrop-filter:blur(22px) saturate(120%);backdrop-filter:blur(22px) saturate(120%);
+  border:1px solid rgba(243,232,202,.30);
   box-shadow:0 26px 60px -28px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.38)}
-.hero-card div{padding:20px 2px;font-size:13.5px;line-height:1.55;text-align:center;color:rgba(243,232,202,.96)}
-.hero-card div+div{border-top:1px solid rgba(243,232,202,.22)}
-.hero-strip-wrap{position:relative;z-index:2;padding-block:0 clamp(18px,2.2vw,30px)}
-.hero-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));max-width:min(660px,58vw);margin-inline-start:auto;border-radius:20px;
+.hero-card div{padding:18px 2px;font-size:13px;line-height:1.5;text-align:center;color:#F7EFD9;
+  text-shadow:0 1px 3px rgba(0,0,0,.45)}
+.hero-card div+div{border-top:1px solid rgba(243,232,202,.26)}
+.hero-strip-wrap{position:absolute;left:0;right:0;bottom:clamp(26px,8.5%,78px);z-index:2;padding-block:0}
+.hero-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));max-width:53%;margin-left:0;margin-right:auto;border-radius:20px;
   background:linear-gradient(150deg,rgba(255,255,255,.18),rgba(255,255,255,.05));
   -webkit-backdrop-filter:blur(22px) saturate(140%);backdrop-filter:blur(22px) saturate(140%);
   border:1px solid rgba(243,232,202,.30);box-shadow:inset 0 1px 0 rgba(255,255,255,.30);overflow:hidden}
@@ -207,7 +208,7 @@ ul{margin:0;padding:0;list-style:none}
 .hdr.dark .lk-cream{display:block}
 
 /* floating whatsapp — a route to the clinic, restyled to the page's language */
-.fab{position:fixed;inset-inline-end:clamp(16px,2.4vw,28px);bottom:clamp(16px,2.4vw,28px);z-index:25;
+.fab{position:fixed;inset-inline-start:clamp(16px,2.4vw,28px);bottom:clamp(16px,2.4vw,28px);z-index:25;
   width:52px;height:52px;display:grid;place-items:center;background:var(--deep);color:var(--paper);
   border:1px solid rgba(243,232,202,.55);text-decoration:none;transition:background .15s ease,color .15s ease}
 .fab svg{width:26px;height:26px;display:block;fill:currentColor}
@@ -273,12 +274,12 @@ ul{margin:0;padding:0;list-style:none}
   .hero-cta .btn span,.hero-cta .btn b{white-space:nowrap}
   .btn-glass .num{display:inline;font-size:11.5px;color:rgba(243,232,202,.82)}
   .hero-card{display:none}
-  .hero-media{min-height:clamp(300px,50vh,450px);order:2;position:relative;inset:auto;height:clamp(300px,46vh,420px);
+  .hero-media{min-height:0;order:2;position:relative;inset:auto;height:clamp(400px,54vh,510px);
     margin-top:clamp(24px,6vw,34px);border-radius:30px 30px 0 0;overflow:hidden}
-  .hero-media img{position:static;width:100%;height:100%;object-fit:cover;object-position:center 58%}
+  .hero-media img{position:static;width:100%;height:100%;object-fit:cover;object-position:center 44%}
   .hero-media::after{background:linear-gradient(180deg,rgba(6,51,31,.85) 0%,rgba(6,51,31,0) 26%)}
-  .hero-strip-wrap{order:3;margin-top:-34px;padding-bottom:26px}
-  .hero-strip{grid-template-columns:1fr 1fr;max-width:none;border-radius:22px}
+  .hero-strip-wrap{position:static;order:3;margin-top:-34px;padding-bottom:26px}
+  .hero-strip{grid-template-columns:1fr 1fr;max-width:none;margin:0;border-radius:22px}
   .hero-strip a{font-size:14px;padding:15px 6px}
   .hero-strip a:nth-child(odd){border-inline-start:0}
   .hero-strip a:nth-child(n+3){border-top:1px solid rgba(243,232,202,.20)}
@@ -356,7 +357,7 @@ section[id]{scroll-margin-top:96px}
   <div class="wrap hero-in">
     <div class="hero-grid">
       <div class="hero-copy">
-        <span class="eyebrow">ابتسامتك هي أولويتنا</span>
+        <span class="eyebrow"><span>ابتسامتك هي أولويتنا</span><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M12 2.2l1.9 5.9 5.9 1.9-5.9 1.9L12 21.8l-1.9-5.9-5.9-1.9 5.9-1.9z"/></svg></span>
         <h1 class="display"><span>خلي بالك</span><span>من ضروسك</span></h1>
         <p class="hero-p">كل تخصصات طب الأسنان في مكان واحد.</p>
         <div class="hero-cta">
@@ -364,13 +365,13 @@ section[id]{scroll-margin-top:96px}
           <a class="btn-glass" href="tel:01067843783"><span>اتصل بالعيادة</span><span class="num ltr">01067843783</span></a>
         </div>
       </div>
-      <aside class="hero-card">
-        <div>د. منه بتكشف بنفسها</div>
-        <div>خطة مكتوبة قبل ما نبدأ</div>
-        <div>ملف واحد لكل حالة</div>
-      </aside>
     </div>
   </div>
+  <aside class="hero-card">
+    <div>د. منه بتكشف بنفسها</div>
+    <div>خطة مكتوبة قبل ما نبدأ</div>
+    <div>ملف واحد لكل حالة</div>
+  </aside>
   <div class="wrap hero-strip-wrap">
     <nav class="hero-strip" aria-label="التخصصات">
       <a href="/services#ortho">التقويم</a>
