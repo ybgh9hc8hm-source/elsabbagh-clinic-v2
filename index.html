@@ -140,6 +140,16 @@ ul{margin:0;padding:0;list-style:none}
 .gal img{width:100%;aspect-ratio:3/4;object-fit:cover}
 .gal figcaption{padding:12px 0 18px}
 
+/* floating whatsapp — a route to the clinic, restyled to the page's language */
+.fab{position:fixed;inset-inline-start:clamp(16px,2.4vw,28px);bottom:clamp(16px,2.4vw,28px);z-index:25;
+  width:52px;height:52px;display:grid;place-items:center;background:var(--deep);color:var(--paper);
+  border:1px solid rgba(243,232,202,.55);text-decoration:none;transition:background .15s ease,color .15s ease}
+.fab svg{width:26px;height:26px;display:block;fill:currentColor}
+.fab:hover,.fab:focus-visible{background:var(--green);color:var(--paper)}
+.fab.on-dark{background:var(--paper);color:var(--deep);border-color:rgba(10,67,49,.35)}
+.fab.on-dark:hover,.fab.on-dark:focus-visible{background:#fff;color:var(--deep)}
+@media(max-width:559px){.fab{width:48px;height:48px}.fab svg{width:24px;height:24px}}
+
 /* footer */
 .foot{background:var(--deep);color:var(--paper);padding:clamp(48px,6vw,84px) 0 34px;margin-top:clamp(56px,7vw,104px)}
 .foot .cols{display:grid;gap:clamp(32px,4vw,64px)}
@@ -190,7 +200,7 @@ ul{margin:0;padding:0;list-style:none}
 
 <header class="hdr">
   <div class="wrap">
-    <a class="brand" href="/"><img src="assets/img/lockup_h.webp?v=2" width="326" height="76" alt="عيادة الصباغ لطب الأسنان · المنصورة"></a>
+    <a class="brand" href="/"><img src="assets/img/lockup_h.webp?v=3" width="326" height="76" decoding="async" fetchpriority="high" alt="عيادة الصباغ لطب الأسنان · المنصورة"></a>
     <nav class="nav">
       <a href="/">الرئيسية</a>
       <a href="/services">التخصصات</a>
@@ -350,7 +360,6 @@ ul{margin:0;padding:0;list-style:none}
       <p class="lead">اتعرف على العيادة من جوه.</p>
     </div>
     <div class="gal">
-      <figure><img src="assets/img/v_kids.webp" width="1000" height="1250" alt="كشف لطفل صغير"><figcaption class="micro">كشف لطفل صغير</figcaption></figure>
       <figure><img src="assets/img/withchild.webp" width="729" height="911" alt="د. منه مع طفل في العيادة"><figcaption class="micro">د. منه مع طفل في العيادة</figcaption></figure>
       <figure><img src="assets/img/withgirl.webp" width="760" height="950" alt="د. منه مع طفلة عند مدخل العيادة"><figcaption class="micro">د. منه مع طفلة عند مدخل العيادة</figcaption></figure>
       <figure><img src="assets/img/patient9.webp" width="406" height="508" alt="د. منه بتكشف على طفل"><figcaption class="micro">د. منه بتكشف على طفل</figcaption></figure>
@@ -401,6 +410,20 @@ ul{margin:0;padding:0;list-style:none}
     </div>
   </div>
 </footer>
+
+<a class="fab" href="https://wa.me/201067843783" target="_blank" rel="noopener" aria-label="واتساب العيادة">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2.02c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91s-4.45-9.9-9.91-9.9zm0 18.14c-1.52 0-3.01-.41-4.3-1.18l-.31-.18-3.12.82.83-3.04-.2-.32a8.2 8.2 0 0 1-1.26-4.36c0-4.54 3.7-8.23 8.24-8.23 4.54 0 8.23 3.69 8.23 8.23 0 4.54-3.69 8.23-8.23 8.23zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.23.25-.87.85-.87 2.07s.89 2.4 1.01 2.57c.12.17 1.75 2.67 4.24 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.07.14-1.18-.06-.11-.22-.17-.47-.29z"/></svg>
+</a>
+
+<script>
+(function(){
+  var f=document.querySelector(".fab"), ft=document.querySelector(".foot");
+  if(!f||!ft||!("IntersectionObserver" in window)) return;
+  new IntersectionObserver(function(es){
+    es.forEach(function(e){ f.classList.toggle("on-dark", e.isIntersecting); });
+  },{rootMargin:"0px 0px -72px 0px",threshold:0}).observe(ft);
+})();
+</script>
 
 </body>
 </html>
