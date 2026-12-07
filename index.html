@@ -141,7 +141,7 @@ ul{margin:0;padding:0;list-style:none}
 .gal figcaption{padding:12px 0 18px}
 
 /* floating whatsapp — a route to the clinic, restyled to the page's language */
-.fab{position:fixed;inset-inline-start:clamp(16px,2.4vw,28px);bottom:clamp(16px,2.4vw,28px);z-index:25;
+.fab{position:fixed;inset-inline-end:clamp(16px,2.4vw,28px);bottom:clamp(16px,2.4vw,28px);z-index:25;
   width:52px;height:52px;display:grid;place-items:center;background:var(--deep);color:var(--paper);
   border:1px solid rgba(243,232,202,.55);text-decoration:none;transition:background .15s ease,color .15s ease}
 .fab svg{width:26px;height:26px;display:block;fill:currentColor}
@@ -156,9 +156,6 @@ ul{margin:0;padding:0;list-style:none}
   .gal figure:last-child{grid-column:auto}
   .gal figure:last-child img{aspect-ratio:3/4}
 }
-.foot{padding-bottom:96px}
-@media(min-width:900px){.foot{padding-bottom:34px}}
-
 /* footer */
 .foot{background:var(--deep);color:var(--paper);padding:clamp(48px,6vw,84px) 0 34px;margin-top:clamp(56px,7vw,104px)}
 .foot .cols{display:grid;gap:clamp(32px,4vw,64px)}
@@ -188,6 +185,10 @@ ul{margin:0;padding:0;list-style:none}
   .hero .in{grid-template-columns:1.05fr .95fr}
   .doc{grid-template-columns:.85fr 1.15fr}
 }
+/* clearance for the floating route + anchor offset under the sticky header */
+.foot{padding-bottom:104px}
+section[id]{scroll-margin-top:96px}
+@media(min-width:900px){.foot{padding-bottom:34px}}
 </style>
 </head>
 <body>
