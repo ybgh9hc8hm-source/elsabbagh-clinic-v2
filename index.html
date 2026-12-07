@@ -21,7 +21,7 @@
 
 :root{
   --paper:#F3E8CA; --deep:#0A4331; --green:#10644A; --gold:#C9A24A;
-  --muted:#4F5F57; --rule:rgba(10,67,49,.16); --ruleD:rgba(243,232,202,.22);
+  --ground:#06331F; --muted:#4F5F57; --rule:rgba(10,67,49,.16); --ruleD:rgba(243,232,202,.22);
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
@@ -86,9 +86,58 @@ ul{margin:0;padding:0;list-style:none}
 .head{max-width:62ch}
 
 /* hero */
-.hero{padding:clamp(44px,6vw,92px) 0 clamp(56px,7vw,104px)}
-.hero .in{display:grid;gap:clamp(32px,4vw,64px);align-items:center}
-.hero .lead{max-width:34ch}
+.hero{position:relative;background:var(--ground);color:var(--paper);overflow:hidden;isolation:isolate;margin:0}
+.hero-media{position:absolute;inset:0;z-index:0}
+.hero-media img{position:absolute;top:0;right:0;height:100%;width:auto;max-width:none;object-fit:cover;object-position:right center}
+.hero-media::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(90deg,var(--ground) 0%,rgba(4,38,23,.72) 9%,rgba(4,38,23,0) 26%),
+             linear-gradient(180deg,rgba(3,32,20,.55) 0%,rgba(3,32,20,0) 26%)}
+.hero-in{position:relative;z-index:2;padding-block:clamp(28px,3.6vw,52px) 0}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(20px,3vw,56px);align-items:center;
+  min-height:clamp(460px,60vh,600px)}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;padding:9px 20px;border-radius:999px;
+  background:linear-gradient(140deg,rgba(255,255,255,.20),rgba(255,255,255,.06));
+  -webkit-backdrop-filter:blur(18px) saturate(140%);backdrop-filter:blur(18px) saturate(140%);
+  border:1px solid rgba(243,232,202,.34);box-shadow:inset 0 1px 0 rgba(255,255,255,.30);
+  font-size:clamp(13px,1vw,14.5px);color:rgba(243,232,202,.96)}
+.hero h1{font-size:clamp(46px,7vw,104px);line-height:.94;font-weight:700;color:var(--paper);
+  margin:clamp(18px,2.2vw,28px) 0 0;letter-spacing:-.005em}
+.hero h1 span{display:block}
+.hero .hero-p{margin:clamp(16px,1.6vw,22px) 0 0;font-size:clamp(15.5px,1.1vw,18.5px);line-height:1.75;
+  color:rgba(243,232,202,.88);max-width:32ch}
+.hero-cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:clamp(22px,2.6vw,34px)}
+.btn-cream{display:inline-flex;align-items:center;gap:16px;padding:6px 6px 6px 24px;border-radius:999px;
+  background:var(--paper);color:#082E1F;font-size:16px;font-weight:600;text-decoration:none;
+  transition:transform .18s ease,background .18s ease}
+.btn-cream .ar{width:40px;height:40px;border-radius:50%;background:#082E1F;color:var(--paper);
+  display:grid;place-items:center;transition:transform .18s ease}
+.btn-cream:hover{background:#fff}
+.btn-cream:hover .ar{transform:translateX(-3px)}
+.btn-cream:focus-visible,.btn-glass:focus-visible{outline:2px solid var(--paper);outline-offset:3px}
+.btn-glass{display:inline-flex;align-items:center;gap:12px;padding:14px 24px;border-radius:999px;
+  background:linear-gradient(140deg,rgba(255,255,255,.14),rgba(255,255,255,.04));
+  -webkit-backdrop-filter:blur(16px) saturate(130%);backdrop-filter:blur(16px) saturate(130%);
+  border:1px solid rgba(243,232,202,.42);color:var(--paper);font-size:15.5px;font-weight:500;text-decoration:none;
+  transition:background .18s ease,border-color .18s ease}
+.btn-glass .num{font-size:14px;color:rgba(243,232,202,.8);font-weight:400}
+.btn-glass:hover{background:rgba(243,232,202,.18);border-color:rgba(243,232,202,.7)}
+.hero-card{width:clamp(150px,13vw,186px);border-radius:26px;padding:8px 16px;
+  display:grid;gap:0;align-self:center;
+  background:linear-gradient(150deg,rgba(255,255,255,.22),rgba(255,255,255,.07));
+  -webkit-backdrop-filter:blur(24px) saturate(150%);backdrop-filter:blur(24px) saturate(150%);
+  border:1px solid rgba(243,232,202,.34);
+  box-shadow:0 26px 60px -28px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.38)}
+.hero-card div{padding:20px 2px;font-size:13.5px;line-height:1.55;text-align:center;color:rgba(243,232,202,.96)}
+.hero-card div+div{border-top:1px solid rgba(243,232,202,.22)}
+.hero-strip-wrap{position:relative;z-index:2;padding-block:0 clamp(24px,3vw,40px)}
+.hero-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));max-width:680px;border-radius:20px;
+  background:linear-gradient(150deg,rgba(255,255,255,.18),rgba(255,255,255,.05));
+  -webkit-backdrop-filter:blur(22px) saturate(140%);backdrop-filter:blur(22px) saturate(140%);
+  border:1px solid rgba(243,232,202,.30);box-shadow:inset 0 1px 0 rgba(255,255,255,.30);overflow:hidden}
+.hero-strip a{display:grid;place-items:center;padding:17px 8px;font-size:14.5px;color:rgba(243,232,202,.95);
+  text-decoration:none;text-align:center;transition:background .18s ease,color .18s ease}
+.hero-strip a+a{border-inline-start:1px solid rgba(243,232,202,.20)}
+.hero-strip a:hover{background:rgba(243,232,202,.12);color:#fff}
 .acts{display:flex;flex-wrap:wrap;gap:14px 26px;align-items:center;margin-top:34px}
 .specs{display:flex;flex-wrap:wrap;gap:0 26px;margin-top:clamp(30px,4vw,54px);border-top:1px solid var(--rule);padding-top:6px}
 .specs a{font-size:14.5px;text-decoration:none;padding:12px 0;border-bottom:1px solid transparent}
@@ -140,6 +189,20 @@ ul{margin:0;padding:0;list-style:none}
 .gal img{width:100%;aspect-ratio:3/4;object-fit:cover}
 .gal figcaption{padding:12px 0 18px}
 
+/* dark header over the hero, cream once you scroll */
+.top.dark{background:var(--ground);border-bottom-color:rgba(243,232,202,.16);color:rgba(243,232,202,.72)}
+.top.dark a{color:rgba(243,232,202,.85)}
+.top.dark a:hover{color:#fff}
+.hdr.dark{background:var(--ground);border-bottom-color:rgba(243,232,202,.14)}
+.hdr.dark .nav a{color:rgba(243,232,202,.88)}
+.hdr.dark .nav a:hover{color:#fff;border-bottom-color:rgba(243,232,202,.6)}
+.hdr.dark .menu summary{color:var(--paper)}
+.hdr.dark .menu summary::after{background:var(--paper);box-shadow:0 6px 0 var(--paper),0 -6px 0 var(--paper)}
+.hdr.dark .btn{background:var(--paper);color:#082E1F}
+.hdr .lk-cream{display:none}
+.hdr.dark .lk-green{display:none}
+.hdr.dark .lk-cream{display:block}
+
 /* floating whatsapp — a route to the clinic, restyled to the page's language */
 .fab{position:fixed;inset-inline-end:clamp(16px,2.4vw,28px);bottom:clamp(16px,2.4vw,28px);z-index:25;
   width:52px;height:52px;display:grid;place-items:center;background:var(--deep);color:var(--paper);
@@ -185,6 +248,30 @@ ul{margin:0;padding:0;list-style:none}
   .hero .in{grid-template-columns:1.05fr .95fr}
   .doc{grid-template-columns:.85fr 1.15fr}
 }
+@media(max-width:899px){
+  .hero{display:flex;flex-direction:column}
+  .hero-in{order:1;padding-block:clamp(20px,5vw,28px) 0}
+  .hero-grid{grid-template-columns:1fr;min-height:0}
+  .hero-copy{display:flex;flex-direction:column;align-items:center;text-align:center}
+  .hero h1{font-size:clamp(40px,12.4vw,58px);line-height:.98;margin-top:clamp(16px,4vw,22px)}
+  .hero .hero-p{max-width:30ch;font-size:15.5px;margin-top:clamp(14px,3.4vw,18px)}
+  .hero-cta{justify-content:center;width:100%;gap:10px;margin-top:clamp(20px,5vw,26px)}
+  .btn-cream{padding:5px 5px 5px 18px;font-size:15px;gap:12px}
+  .btn-cream .ar{width:36px;height:36px}
+  .btn-glass{padding:12px 18px;font-size:14.5px}
+  .btn-glass .num{display:none}
+  .hero-card{display:none}
+  .hero-media{order:2;position:relative;inset:auto;height:clamp(300px,46vh,420px);
+    margin-top:clamp(24px,6vw,34px);border-radius:30px 30px 0 0;overflow:hidden}
+  .hero-media img{position:static;width:100%;height:100%;object-fit:cover;object-position:center 58%}
+  .hero-media::after{background:linear-gradient(180deg,rgba(6,51,31,.85) 0%,rgba(6,51,31,0) 26%)}
+  .hero-strip-wrap{order:3;margin-top:-34px;padding-bottom:26px}
+  .hero-strip{grid-template-columns:1fr 1fr;max-width:none;border-radius:22px}
+  .hero-strip a{font-size:14px;padding:15px 6px}
+  .hero-strip a:nth-child(odd){border-inline-start:0}
+  .hero-strip a:nth-child(n+3){border-top:1px solid rgba(243,232,202,.20)}
+}
+
 /* clearance for the floating route + anchor offset under the sticky header */
 .foot{padding-bottom:104px}
 section[id]{scroll-margin-top:96px}
@@ -193,7 +280,7 @@ section[id]{scroll-margin-top:96px}
 </head>
 <body>
 
-<div class="top">
+<div class="top dark">
   <div class="wrap">
     <ul>
       <li>من 1 لـ9 مساءً، الجمعة إجازة</li>
@@ -208,9 +295,9 @@ section[id]{scroll-margin-top:96px}
   </div>
 </div>
 
-<header class="hdr">
+<header class="hdr dark">
   <div class="wrap">
-    <a class="brand" href="/"><img src="assets/img/lockup_h.webp?v=3" width="326" height="76" decoding="async" fetchpriority="high" alt="عيادة الصباغ لطب الأسنان · المنصورة"></a>
+    <a class="brand" href="/"><img class="lk-green" src="assets/img/lockup_h.webp?v=3" width="326" height="76" decoding="async" fetchpriority="high" alt="عيادة الصباغ لطب الأسنان · المنصورة"><img class="lk-cream" src="assets/img/lockup_h_cream.webp" width="326" height="76" decoding="async" alt=""></a>
     <nav class="nav">
       <a href="/">الرئيسية</a>
       <a href="/services">التخصصات</a>
@@ -248,24 +335,37 @@ section[id]{scroll-margin-top:96px}
 <main>
 
 <section class="hero">
-  <div class="wrap in">
-    <div>
-      <h1 class="display">خلي بالك من <em>ضروسك</em></h1>
-      <p class="lead">كل تخصصات طب الأسنان في مكان واحد.</p>
-      <div class="acts">
-        <a class="btn" href="/booking">احجز كشف</a>
-        <a class="lnk" href="tel:01067843783">اتصل بينا</a>
+  <div class="hero-media" aria-hidden="true">
+    <picture>
+      <source media="(max-width:899px)" srcset="assets/img/plate_phone.webp">
+      <img src="assets/img/plate_desktop.webp" alt="" width="1536" height="1024" fetchpriority="high" decoding="async">
+    </picture>
+  </div>
+  <div class="wrap hero-in">
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <span class="eyebrow">ابتسامتك هي أولويتنا</span>
+        <h1 class="display"><span>خلي بالك</span><span>من ضروسك</span></h1>
+        <p class="hero-p">كل تخصصات طب الأسنان في مكان واحد.</p>
+        <div class="hero-cta">
+          <a class="btn-cream" href="/booking"><span>احجز ميعادك</span><span class="ar" aria-hidden="true"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 18l-6-6 6-6"/></svg></span></a>
+          <a class="btn-glass" href="tel:01067843783"><span>اتصل بالعيادة</span><span class="num ltr">01067843783</span></a>
+        </div>
       </div>
-      <div class="specs">
-        <a href="/services#ortho">التقويم</a>
-        <a href="/services#implant">الزراعة</a>
-        <a href="/services#kids">طب الأسنان الأطفال</a>
-        <a href="/services#filling">التجميل</a>
-      </div>
+      <aside class="hero-card">
+        <div>د. منه بتكشف بنفسها</div>
+        <div>خطة مكتوبة قبل ما نبدأ</div>
+        <div>ملف واحد لكل حالة</div>
+      </aside>
     </div>
-    <figure class="herofig">
-      <img src="assets/img/reception.webp" width="1000" height="1250" alt="" aria-hidden="true">
-    </figure>
+  </div>
+  <div class="wrap hero-strip-wrap">
+    <nav class="hero-strip" aria-label="التخصصات">
+      <a href="/services#ortho">التقويم</a>
+      <a href="/services#implant">زراعة الأسنان</a>
+      <a href="/services#kids">طب أسنان الأطفال</a>
+      <a href="/services#whitening">التجميل</a>
+    </nav>
   </div>
 </section>
 
@@ -437,5 +537,12 @@ section[id]{scroll-margin-top:96px}
 })();
 </script>
 
+<script>
+(function(){
+  var hdr=document.querySelector(".hdr"), top=document.querySelector(".top");
+  function st(){ var d=scrollY<24; if(hdr) hdr.classList.toggle("dark",d); if(top) top.classList.toggle("dark",d); }
+  addEventListener("scroll",st,{passive:true}); st();
+})();
+</script>
 </body>
 </html>
